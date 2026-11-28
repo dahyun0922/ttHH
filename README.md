@@ -87,3 +87,26 @@ This project was developed on an HPC environment using Python 3, TensorFlow, Num
 6. A documented ROOT C++ vs Python jet-cleaning discrepancy near $\Delta R=0.4$ should be resolved in a future harmonized implementation.
 
 For the full research narrative, previous ablations, and outstanding validation tasks, read [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md). The existing Korean summary is retained as a historical record of the earlier analysis stage.
+
+---
+
+## JABDT Higgs Candidate Assignment
+
+We developed a Jet Assignment Boosted Decision Tree (JABDT)
+to select Higgs boson candidate b-jet pairs.
+
+In the full 220-file evaluation, JABDT achieved a
+**66.84% conditional pairing accuracy**, compared with
+**61.30%** for closest-mass selection
+(**+5.54 percentage points**).
+
+Adding JABDT-selected candidate features to the event-level
+DNN increased classification accuracy from **78.16% to 78.29%**.
+
+Pairing accuracy and event-classification accuracy measure
+different tasks and should not be interpreted interchangeably.
+
+For detailed methodology, evaluation conditions, and limitations,
+see [Research Report](docs/RESEARCH_REPORT.md).
+
+[View JABDT benchmark results](results/jabdt/full220_results/comparison.json).

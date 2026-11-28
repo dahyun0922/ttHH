@@ -168,3 +168,86 @@ The original workflow uses Python, TensorFlow, Awkward Array, uproot, scikit-lea
 ## 8. Summary
 
 The clearest and most reproducible conclusion of this work is that **physically motivated all-pairs jet kinematics improves DNN separation of the three selected simulated MC samples** relative to a compact event-only baseline. Learned Higgs-candidate assignment is a useful additional feature-engineering avenue, but its incremental contribution to overall event classification is small in the documented tests, and simple heuristics are competitive. The provided result JSON files and figures make this conclusion inspectable without overstating its implications for real-data ttHH searches.
+
+---
+
+## JABDT Higgs Candidate Assignment Performance
+
+### Motivation and methodology
+
+The Jet Assignment Boosted Decision Tree (JABDT) was developed
+to identify the b-tagged jet pair most likely to originate from
+a Higgs boson decay.
+
+Each candidate pair is evaluated using seven input features:
+
+- Pair invariant mass
+- Pair angular separation (Delta R)
+- Pair transverse momentum
+- Minimum and maximum b-tag scores
+- Minimum and maximum individual jet transverse momenta
+
+The JABDT performance was compared against three conventional
+pair-selection methods:
+
+1. Closest invariant mass to 125 GeV
+2. Minimum Delta R
+3. Maximum pair transverse momentum
+
+### Higgs candidate pairing accuracy
+
+| Selection method | Official test | Full 220-file test |
+|---|---:|---:|
+| Closest mass | 61.62% | 61.30% |
+| Minimum Delta R | 48.84% | 47.73% |
+| Maximum pair pT | 47.31% | 46.29% |
+| **JABDT** | **67.06%** | **66.84%** |
+
+In the full 220-file evaluation, JABDT improved pairing accuracy
+over the closest-mass baseline by **5.54 percentage points**,
+with a paired 95% confidence interval of
+**[+5.27, +5.83] percentage points**.
+
+The evaluation used file-disjoint training, validation, and
+test splits. The full study included 100,950 test events.
+
+Importantly, these results are conditional on ttHH events
+containing exactly one truth-matched Higgs pair among the
+selected b-tagged jet candidates. They do not represent the
+Higgs reconstruction efficiency over all collision events.
+
+### Impact on event-level DNN classification
+
+The selected Higgs candidate contributes three additional
+features to the event-level classifier:
+
+- Candidate invariant mass
+- Candidate angular separation
+- Candidate transverse momentum
+
+| DNN model | Input features | Test accuracy |
+|---|---:|---:|
+| Baseline | 8 | 74.74% |
+| All-pairs | 20 | 78.16% |
+| JABDT-enhanced | 23 | 78.29% |
+
+Although JABDT improved truth-matched Higgs candidate assignment
+relative to the closest-mass method, its additional contribution
+to event-level classification was modest: approximately
+**+0.13 percentage points** over the All-pairs DNN.
+
+This illustrates that better candidate assignment does not
+necessarily translate into a similarly large improvement in
+event-level process classification.
+
+The event-classification results were obtained using balanced
+Monte Carlo samples of ttHH, HH, and ttbar, rather than a
+realistic full-background CMS collision dataset.
+
+### Reproducibility
+
+Detailed numerical results are available in:
+
+- `results/jabdt/full220_results/comparison.json`
+- `results/jabdt/official_results/comparison.json`
+- `results/dnn_feature_evolution/comparison.json`
