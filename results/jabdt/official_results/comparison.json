@@ -1,0 +1,40 @@
+{
+  "features": [
+    "pair_mass",
+    "pair_deltaR",
+    "pair_pt",
+    "min_btag",
+    "max_btag",
+    "min_jet_pt",
+    "max_jet_pt"
+  ],
+  "train_events": 20139,
+  "validation_events": 6671,
+  "test_events": 8131,
+  "methods": {
+    "Closest mass": {
+      "validation_accuracy": 0.6177484634987258,
+      "test_accuracy": 0.6161603738777518
+    },
+    "Minimum deltaR": {
+      "validation_accuracy": 0.48298605906160996,
+      "test_accuracy": 0.4883778133070963
+    },
+    "Maximum pair pT": {
+      "validation_accuracy": 0.4618497976315395,
+      "test_accuracy": 0.47312753658836554
+    },
+    "JABDT": {
+      "validation_accuracy": 0.6675161145255584,
+      "test_accuracy": 0.6706432173164433
+    }
+  },
+  "paired_comparison": {
+    "difference": 0.054482843438691426,
+    "bootstrap_ci_95": [
+      0.04500983888820564,
+      0.06444779239945887
+    ]
+  },
+  "scope": "Only ttHH events with exactly one truth-matched Higgs pair among selected b-tagged jet candidates. File-disjoint train/validation/test."
+}
