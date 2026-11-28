@@ -29,3 +29,31 @@ slurm-*.out
 
 # Full-MC intermediate outputs
 /results/dnn_weighted_efficiency/partials/
+
+# Python environments and caches
+.env
+.env.*
+!.env.example
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Model checkpoints and large binary arrays
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.parquet
+*.pkl
+*.pickle
+
+# Local data-cache and batch configurations
+/config/cache_chunks/
+/config/cutflow_chunks/
+/config/filelists/
+
+# Large generated analysis arrays
+/results/**/*.npy
+/results/**/*.npz

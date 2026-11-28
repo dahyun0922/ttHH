@@ -1,0 +1,240 @@
+{
+  "seed": 42,
+  "quotas": {
+    "train": 80000,
+    "val": 20000,
+    "test": 20000
+  },
+  "samples": [
+    "ttHH",
+    "HH",
+    "ttbar"
+  ],
+  "models": {
+    "Baseline_8": {
+      "accuracy": 0.7474,
+      "ttHH_recall": 0.82875,
+      "ttHH_auc": 0.9442835675,
+      "best_val_loss": 0.5770899653434753,
+      "confusion_matrix": [
+        [
+          16575,
+          1808,
+          1617
+        ],
+        [
+          1578,
+          15157,
+          3265
+        ],
+        [
+          2002,
+          4886,
+          13112
+        ]
+      ],
+      "class_report": {
+        "ttHH": {
+          "precision": 0.822376581493426,
+          "recall": 0.82875,
+          "f1-score": 0.8255509899140829,
+          "support": 20000.0
+        },
+        "HH": {
+          "precision": 0.6936524644181045,
+          "recall": 0.75785,
+          "f1-score": 0.7243315571909871,
+          "support": 20000.0
+        },
+        "ttbar": {
+          "precision": 0.7286873402245193,
+          "recall": 0.6556,
+          "f1-score": 0.6902142443543717,
+          "support": 20000.0
+        },
+        "accuracy": 0.7474,
+        "macro avg": {
+          "precision": 0.7482387953786832,
+          "recall": 0.7474,
+          "f1-score": 0.7466989304864805,
+          "support": 60000.0
+        },
+        "weighted avg": {
+          "precision": 0.7482387953786832,
+          "recall": 0.7474,
+          "f1-score": 0.7466989304864806,
+          "support": 60000.0
+        }
+      }
+    },
+    "Reference_allpairs": {
+      "accuracy": 0.78155,
+      "ttHH_recall": 0.8389,
+      "ttHH_auc": 0.951793474375,
+      "best_val_loss": 0.5135291814804077,
+      "confusion_matrix": [
+        [
+          16778,
+          1338,
+          1884
+        ],
+        [
+          1150,
+          15677,
+          3173
+        ],
+        [
+          1902,
+          3660,
+          14438
+        ]
+      ],
+      "class_report": {
+        "ttHH": {
+          "precision": 0.8460917801311145,
+          "recall": 0.8389,
+          "f1-score": 0.8424805423047954,
+          "support": 20000.0
+        },
+        "HH": {
+          "precision": 0.7582587666263604,
+          "recall": 0.78385,
+          "f1-score": 0.7708420405654579,
+          "support": 20000.0
+        },
+        "ttbar": {
+          "precision": 0.7406001538856117,
+          "recall": 0.7219,
+          "f1-score": 0.7311305228509938,
+          "support": 20000.0
+        },
+        "accuracy": 0.78155,
+        "macro avg": {
+          "precision": 0.7816502335476955,
+          "recall": 0.7815499999999999,
+          "f1-score": 0.781484368573749,
+          "support": 60000.0
+        },
+        "weighted avg": {
+          "precision": 0.7816502335476956,
+          "recall": 0.78155,
+          "f1-score": 0.7814843685737489,
+          "support": 60000.0
+        }
+      }
+    },
+    "Pair_closest_mass": {
+      "accuracy": 0.7822833333333333,
+      "ttHH_recall": 0.8334,
+      "ttHH_auc": 0.952141119375,
+      "best_val_loss": 0.51093989610672,
+      "confusion_matrix": [
+        [
+          16668,
+          1377,
+          1955
+        ],
+        [
+          1065,
+          15684,
+          3251
+        ],
+        [
+          1789,
+          3626,
+          14585
+        ]
+      ],
+      "class_report": {
+        "ttHH": {
+          "precision": 0.8538059625038418,
+          "recall": 0.8334,
+          "f1-score": 0.8434795809928647,
+          "support": 20000.0
+        },
+        "HH": {
+          "precision": 0.7581572968530962,
+          "recall": 0.7842,
+          "f1-score": 0.7709587829036302,
+          "support": 20000.0
+        },
+        "ttbar": {
+          "precision": 0.7369511394068011,
+          "recall": 0.72925,
+          "f1-score": 0.7330803448015883,
+          "support": 20000.0
+        },
+        "accuracy": 0.7822833333333333,
+        "macro avg": {
+          "precision": 0.7829714662545797,
+          "recall": 0.7822833333333333,
+          "f1-score": 0.7825062362326944,
+          "support": 60000.0
+        },
+        "weighted avg": {
+          "precision": 0.7829714662545797,
+          "recall": 0.7822833333333333,
+          "f1-score": 0.7825062362326943,
+          "support": 60000.0
+        }
+      }
+    },
+    "Pair_JABDT": {
+      "accuracy": 0.7828833333333334,
+      "ttHH_recall": 0.8352,
+      "ttHH_auc": 0.95222089625,
+      "best_val_loss": 0.5098863840103149,
+      "confusion_matrix": [
+        [
+          16704,
+          1416,
+          1880
+        ],
+        [
+          1036,
+          15833,
+          3131
+        ],
+        [
+          1843,
+          3721,
+          14436
+        ]
+      ],
+      "class_report": {
+        "ttHH": {
+          "precision": 0.8529847316550069,
+          "recall": 0.8352,
+          "f1-score": 0.8439986863047267,
+          "support": 20000.0
+        },
+        "HH": {
+          "precision": 0.755030996661898,
+          "recall": 0.79165,
+          "f1-score": 0.7729070051257018,
+          "support": 20000.0
+        },
+        "ttbar": {
+          "precision": 0.7423252943898802,
+          "recall": 0.7218,
+          "f1-score": 0.7319187770933151,
+          "support": 20000.0
+        },
+        "accuracy": 0.7828833333333334,
+        "macro avg": {
+          "precision": 0.7834470075689284,
+          "recall": 0.7828833333333334,
+          "f1-score": 0.7829414895079146,
+          "support": 60000.0
+        },
+        "weighted avg": {
+          "precision": 0.7834470075689284,
+          "recall": 0.7828833333333334,
+          "f1-score": 0.7829414895079144,
+          "support": 60000.0
+        }
+      }
+    }
+  },
+  "method": "Identical event samples across three DNN models. ttHH train uses file-level JABDT OOF models. Validation/test and non-ttHH use full JABDT. No generator truth among DNN input features."
+}
